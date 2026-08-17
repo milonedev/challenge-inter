@@ -1,0 +1,7 @@
+.git
+.gitignore
+*.md
+docs/*.json
+docs/*.yaml
+bin/
+tmp/

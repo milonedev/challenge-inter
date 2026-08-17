@@ -1,0 +1,111 @@
+basePath: /
+definitions:
+  go-api_internal_models.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  go-api_internal_models.MatrixRequest:
+    properties:
+      matrix:
+        description: Matrix es una matriz rectangular de números.
+        items:
+          items:
+            format: float64
+            type: number
+          type: array
+        type: array
+    type: object
+  go-api_internal_models.MatrixStats:
+    properties:
+      average:
+        type: number
+      isDiagonal:
+        type: boolean
+      max:
+        type: number
+      min:
+        type: number
+      name:
+        type: string
+      sum:
+        type: number
+    type: object
+  go-api_internal_models.ProcessResponse:
+    properties:
+      original:
+        items:
+          items:
+            format: float64
+            type: number
+          type: array
+        type: array
+      qr:
+        $ref: '#/definitions/go-api_internal_models.QRResult'
+      stats:
+        items:
+          $ref: '#/definitions/go-api_internal_models.MatrixStats'
+        type: array
+    type: object
+  go-api_internal_models.QRResult:
+    properties:
+      q:
+        items:
+          items:
+            format: float64
+            type: number
+          type: array
+        type: array
+      r:
+        items:
+          items:
+            format: float64
+            type: number
+          type: array
+        type: array
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API en Go (Fiber) que calcula la factorizacion QR de una matriz y delega
+    el calculo de estadísticas a la API en Node.js.
+  title: Matrix QR API
+  version: "1.0"
+paths:
+  /api/v1/matrix/qr:
+    post:
+      consumes:
+      - application/json
+      description: Recibe una matriz rectangular calcula su factorizacion QR (Q y
+        R) y envia ambas matrices a la API de estadisticas en Node.js, devolviendo
+        el resultado combinado.
+      parameters:
+      - description: Matriz de entrada
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/go-api_internal_models.MatrixRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/go-api_internal_models.ErrorResponse'
+      summary: Descompone una matriz en QR y obtiene estadisticas
+      tags:
+      - matrix
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/go-api_internal_models.ErrorResponse'
+      summary: Estado del servicio
+      tags:
+      - health
+swagger: "2.0"

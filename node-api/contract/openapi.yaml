@@ -1,0 +1,107 @@
+openapi: 3.0.3
+info:
+  title: Matrix Stats API
+  version: "1.0.0"
+  description: >
+    API en Node.js (Express), desarrollada con enfoque contract-first, que
+    recibe un conjunto de matrices (por ejemplo, Q y R de una factorización
+    QR calculada por la API en Go) y devuelve, para cada una: valor máximo,
+    valor mínimo, promedio, suma total y si es una matriz diagonal.
+servers:
+  - url: /api/v1
+paths:
+  /matrices/stats:
+    post:
+      summary: Calcula estadísticas sobre un conjunto de matrices
+      operationId: computeMatrixStats
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatsRequest'
+      responses:
+        '200':
+          description: Estadísticas calculadas correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatsResponse'
+        '400':
+          description: Solicitud inválida (no cumple el contrato)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health:
+    get:
+      summary: Estado del servicio
+      operationId: healthCheck
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+components:
+  schemas:
+    NamedMatrix:
+      type: object
+      required: [name, data]
+      properties:
+        name:
+          type: string
+          example: Q
+        data:
+          type: array
+          minItems: 1
+          items:
+            type: array
+            minItems: 1
+            items:
+              type: number
+    StatsRequest:
+      type: object
+      required: [matrices]
+      properties:
+        matrices:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/NamedMatrix'
+    MatrixStats:
+      type: object
+      properties:
+        name:
+          type: string
+        max:
+          type: number
+        min:
+          type: number
+        average:
+          type: number
+        sum:
+          type: number
+        isDiagonal:
+          type: boolean
+    StatsResponse:
+      type: object
+      properties:
+        matrices:
+          type: array
+          items:
+            $ref: '#/components/schemas/MatrixStats'
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object

@@ -1,0 +1,19 @@
+{
+  "name": "matrix-stats-api",
+  "version": "1.0.0",
+  "description": "API contract-first que calcula estadisticas sobre matrices",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-openapi-validator": "^5.3.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.4"
+  }
+}

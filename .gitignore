@@ -1,0 +1,71 @@
+# ==== Variables de entorno ====
+# .env
+# .env.local
+# .env.*.local
+
+# ==== Go ====
+/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+*.test
+*.out
+coverage.html
+go.work
+go.work.sum
+# vendor/
+
+# Documentación generada por swag (descomenta si no la quieres versionar)
+# /docs/
+
+# ==== Node.js ====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Lockfiles de otros gestores (deja solo el que uses)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+.npm/
+.eslintcache
+.cache/
+coverage/
+.nyc_output/
+dist/
+build/
+
+# ==== Docker ====
+# docker-compose.override.yml
+
+# ==== Logs (ambos proyectos) ====
+*.log
+logs/
+
+# ==== GoLand / JetBrains / VS Code ====
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+
+# ==== macOS ====
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
